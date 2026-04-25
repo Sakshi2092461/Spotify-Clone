@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up - Spotify Clone</title>
+
+  <link rel="icon" href="./assests/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #121212;
+      color: white;
+    }
+
+    .signup-container {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .signup-box {
+      width: 420px;
+      padding: 35px;
+      background: #000;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 45px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      font-weight: 800;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 18px;
+      border-radius: 4px;
+      border: 1px solid #727272;
+      background: #121212;
+      color: white;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    input:focus {
+      outline: 2px solid white;
+    }
+
+    .signup-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 30px;
+      background: #1ed760;
+      color: black;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+
+    .signup-btn:hover {
+      transform: scale(1.03);
+      background: #1fdf64;
+    }
+
+    .divider {
+      height: 1px;
+      background: #292929;
+      margin: 28px 0;
+    }
+
+    .login-text {
+      color: #b3b3b3;
+      font-size: 0.95rem;
+    }
+
+    .login-text a {
+      color: white;
+      font-weight: 600;
+    }
+
+    .terms {
+      color: #b3b3b3;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      margin-top: 20px;
+    }
+
+    .terms a {
+      color: #1ed760;
+    }
+
+    .back-home {
+      display: inline-block;
+      margin-top: 20px;
+      color: #b3b3b3;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .back-home:hover {
+      color: white;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="signup-container">
+    <div class="signup-box">
+
+      <img src="./assests/logo.png" class="logo" alt="Spotify Logo">
+
+      <h1>Sign up to start listening</h1>
+
+      <form>
+        <label for="fname">First name</label>
+        <input type="text" id="fname" placeholder="Enter your first name" required>
+
+        <label for="lname">Last name</label>
+        <input type="text" id="lname" placeholder="Enter your last name" required>
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="name@domain.com" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Create a password" required>
+
+        <button type="submit" class="signup-btn">Sign up</button>
+      </form>
+
+      <p class="terms">
+        By signing up, you agree to our Terms and Privacy Policy.
+      </p>
+
+      <div class="divider"></div>
+
+      <p class="login-text">
+        Already have an account?
+        <a href="#">Log in here</a>
+      </p>
+
+      <a href="index.html" class="back-home">Back to Home</a>
+
+    </div>
+  </div>
+
+</body>
+</html>

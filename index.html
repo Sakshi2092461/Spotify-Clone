@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify - Web Player: Music for everyone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="icon" href="./assests/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+   <div class="header-wrapper">
+  <div class="sticky-nav">
+
+    <!-- LEFT ICONS -->
+    <div class="sticky-nav-icons">
+      <img src="./assests/backward_icon.png">
+      <img src="./assests/forward_icon.png" class="hide">
+    </div>
+
+    <!-- CENTER GROUP (HOME + SEARCH) -->
+    <div class="nav-center">
+
+      <div class="home-icon">
+        <i class="fa-solid fa-house"></i>
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input type="text" id="search-input" placeholder="What do you want to play?">
+
+        <div class="search-divider"></div>
+        <img src="./assests/find (1).png" class="search-browse-icon">
+      </div>
+
+    </div>
+
+    <!-- RIGHT OPTIONS -->
+    <div class="sticky-nav-options">
+      <a href="https://www.spotify.com/in/premium/" target="_blank" class="badge nav-itom hide premium-btn">
+  Explore Premium
+</a>
+
+<a href="https://www.spotify.com/in/download/" target="_blank" class="badge nav-itom dark-badge install-btn">
+  <i class="fa-regular fa-circle-down" style="margin-right: 5px;"></i>
+  Install App
+</a>
+      <i class="fa-regular fa-user"></i>
+    </div>
+
+  </div>
+</div>
+    <div class="main">
+      <div class="sidebar" style="height: calc(100vh - 5rem); overflow-y: auto; overflow-x: hidden; scrollbar-width: none;">
+        <div class="toggle-btn">
+          <i class="fa-solid fa-chevron-left"></i>
+        </div>
+
+        <!-- only for collapsed -->
+        <div class="hide-icons">
+          <img src="./assests/library_icon.png">
+        </div>
+        <div class="nav">
+          <div class="nav-option sidebar-home" style="opacity: 1;"> <i class="fa-notdog-duo fa-solid fa-house"></i> 
+          <a
+              href="#">Home</a> </div>
+          <div class="nav-option sidebar-search">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <a href="#">Search</a>
+</div>
+        </div>
+        <div class="library">
+          <div class="options">
+            <div class="lib-option nav-option"> <img src="./assests/library_icon.png"> <a href="#">Your Library</a>
+            </div>
+            <div class="icons"> <i class="fa-solid fa-plus"></i> <i class="fa-solid fa-arrow-right"></i> </div>
+          </div>
+          <div class="lib-box">
+            <div class="box">
+              <p class="box-p1">Create your first playlist</p>
+              <p class="box-p2">It's easy,we'll help you</p> <button class="badge">Create playlist</button>
+            </div>
+            <div class="box">
+              <p class="box-p1">Let's find some podcast to follow</p>
+              <p class="box-p2">We'll keep you updated on new episodes</p> <button class="badge">Browse podcast</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="maincontent" style="padding-bottom: 6rem; overflow-y: auto;">
+
+        <div id="home-view">
+          <div class="category-tabs">
+  <button class="tab-btn active" data-tab="all">All</button>
+  <button class="tab-btn" data-tab="music">Music</button>
+  <button class="tab-btn" data-tab="podcast">Podcasts</button>
+</div>
+
+<div id="podcast-message" style="display:none; padding:2rem 1.5rem;">
+  <h2 style="margin:0; font-size:1.6rem;">No podcasts available now</h2>
+  <p style="color:#b3b3b3; margin-top:0.5rem;">Please enjoy music for now.</p>
+</div>
+          <div class="main-inner">
+            <div class="section-small-cards">
+
+
+              <div class="recently-played" id="recently-played">
+                <!-- JS will fill this -->
+              </div>
+
+            </div>
+
+            <div class="section medium-cards">
+
+              <!-- SECTION 1 -->
+              <div class="section-header">
+                <h2>Albums featuring songs you like</h2>
+                <a href="#" class="show-all" data-target="jamendo-cards">Show All</a>
+              </div>
+
+              <div class="cards-container" id="jamendo-cards"></div>
+
+
+              <!-- SECTION 2 -->
+
+              <p class="section-subtext">Bollywood style songs</p>
+
+              <div class="section-header">
+                <h2>Bollywood Hits</h2>
+                <a href="#" class="show-all" data-target="bollywood">Show All</a>
+              </div>
+
+              <div class="cards-container" id="bollywood"></div>
+
+
+              <!-- SECTION 3 -->
+              <div class="section-header">
+                <h2>Recent</h2>
+                <a href="#" class="show-all" data-target="recent">Show All</a>
+              </div>
+
+              <div class="cards-container" id="recent"></div>
+
+
+              <!-- SECTION 4 -->
+              <div class="section-header">
+                <h2>Today's Biggest Hits</h2>
+                <a href="#" class="show-all" data-target="hits">Show All</a>
+              </div>
+
+              <div class="cards-container" id="hits"></div>
+
+
+              <!-- BOLLYWOOD COLLECTION -->
+<p class="section-subtext">Hindi songs collection</p>
+
+<div class="section-header" id="bollywood-section">
+  <h2>Bollywood Collection</h2>
+</div>
+
+<div class="cards-container bollywood-folder-container" id="bollywood-folders"></div>
+
+<div class="section-header bollywood-songs-header">
+  <h2 id="bollywood-songs-title">Select an artist to view songs</h2>
+</div>
+
+<div class="cards-container bollywood-songs-container" id="bollywood-songs"></div>
+
+            </div>
+
+
+
+          </div>
+
+        </div>
+
+
+        <div class="full-view" id="full-view">
+          <div class="full-header">
+            <h2 id="full-title">All Songs</h2>
+            <button id="close-full">Close</button>
+          </div>
+
+          <div class="full-grid" id="full-grid"></div>
+        </div>
+
+
+
+
+        <div class="footer" style="padding:40px; color:#b3b3b3;">
+
+  <!-- 🔝 TOP LINE -->
+  <div style="height:1px; background:#2a2a2a; margin-bottom:30px;"></div>
+
+  <div class="footer-content"
+    style="display:grid; grid-template-columns:repeat(4,1fr) auto; gap:40px; align-items:start;">
+
+    <!-- COLUMN 1 -->
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="https://www.spotify.com/in-en/about-us/" target="_blank">About</a>
+      <a href="https://www.lifeatspotify.com/" target="_blank">Jobs</a>
+      <a href="https://newsroom.spotify.com/" target="_blank">For the Record</a>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div class="footer-col">
+      <h4>Communities</h4>
+      <a href="https://artists.spotify.com/" target="_blank">For Artists</a>
+      <a href="https://developer.spotify.com/" target="_blank">Developers</a>
+      <a href="https://ads.spotify.com/" target="_blank">Advertising</a>
+      <a href="https://investors.spotify.com/" target="_blank">Investors</a>
+      <a href="https://support.spotify.com/article/vendors/" target="_blank">Vendors</a>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div class="footer-col">
+      <h4>Useful links</h4>
+      <a href="https://support.spotify.com/" target="_blank">Support</a>
+      <a href="https://www.spotify.com/download/" target="_blank">Free Mobile App</a>
+      <a href="https://charts.spotify.com/" target="_blank">Popular by Country</a>
+      <a href="https://support.spotify.com/article/local-files/" target="_blank">Import your music</a>
+    </div>
+
+    <!-- COLUMN 4 -->
+    <div class="footer-col">
+      <h4>Spotify Plans</h4>
+      <a href="https://www.spotify.com/in/premium/" target="_blank">Premium Individual</a>
+      <a href="https://www.spotify.com/in/duo/" target="_blank">Premium Duo</a>
+      <a href="https://www.spotify.com/in/family/" target="_blank">Premium Family</a>
+      <a href="https://www.spotify.com/in/student/" target="_blank">Premium Student</a>
+      <a href="https://www.spotify.com/in/free/" target="_blank">Free</a>
+    </div>
+
+    <!-- ✅ SOCIAL ICONS -->
+    <div class="footer-social" style="display:flex; gap:15px; justify-self:end;">
+
+      <a href="https://www.instagram.com/spotify/" target="_blank">
+        <i class="fa-brands fa-instagram" style="width:40px;height:40px;background:#2a2a2a;border-radius:50%;
+        display:flex;align-items:center;justify-content:center;
+        cursor:pointer; transition:0.3s; color:white;"
+        onmouseover="this.style.background='#3a3a3a'; this.style.transform='scale(1.1)'; this.style.color='#1db954'"
+        onmouseout="this.style.background='#2a2a2a'; this.style.transform='scale(1)'; this.style.color='white'"></i>
+      </a>
+
+      <a href="https://twitter.com/spotify" target="_blank">
+        <i class="fa-brands fa-twitter" style="width:40px;height:40px;background:#2a2a2a;border-radius:50%;
+        display:flex;align-items:center;justify-content:center;
+        cursor:pointer; transition:0.3s; color:white;"
+        onmouseover="this.style.background='#3a3a3a'; this.style.transform='scale(1.1)'; this.style.color='#1db954'"
+        onmouseout="this.style.background='#2a2a2a'; this.style.transform='scale(1)'; this.style.color='white'"></i>
+      </a>
+
+      <a href="https://www.facebook.com/Spotify" target="_blank">
+        <i class="fa-brands fa-facebook" style="width:40px;height:40px;background:#2a2a2a;border-radius:50%;
+        display:flex;align-items:center;justify-content:center;
+        cursor:pointer; transition:0.3s; color:white;"
+        onmouseover="this.style.background='#3a3a3a'; this.style.transform='scale(1.1)'; this.style.color='#1db954'"
+        onmouseout="this.style.background='#2a2a2a'; this.style.transform='scale(1)'; this.style.color='white'"></i>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- 🔽 BOTTOM LINE -->
+  <hr>
+
+</div>
+
+
+      </div>
+
+
+
+      <div class="sidebar-panel" id="right-sidebar"
+        style="   height: calc(100vh - 5rem); overflow-y: auto; padding-bottom: 6rem; box-sizing: border-box;">
+
+        <!-- TOP -->
+        <div class="sidebar-heading">
+          <img src="assests/hideside.png" class="hide-btn" />
+
+          <h1 id="sidebar-song-title">Song Name</h1>
+
+          <div class="sidebar-icons">
+            <i class="fa-solid fa-ellipsis"></i>
+            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+          </div>
+        </div>
+
+        <!-- SONG IMAGE -->
+        <div class="side-img">
+          <img id="sidebar-img" src="" alt="song">
+        </div>
+
+        <!-- SONG INFO -->
+        <div class="song-info">
+          <div class="song-text">
+            <a href="#" id="sidebar-title">Song Name</a>
+            <a href="#" id="sidebar-artist">Artist</a>
+          </div>
+
+          <div class="song-icons">
+            <i class="fa-solid fa-arrow-up-from-bracket share-icon"></i>
+            <i class="fa-solid fa-circle-plus"></i>
+
+          </div>
+        </div>
+
+        <!-- ICONS -->
+
+        <!-- CREDITS -->
+        <div class="credits">
+
+          <!-- HEADER -->
+          <div class="credits-header">
+            <p>Credits</p>
+            <a href="#">Show all</a>
+          </div>
+
+          <!-- LIST -->
+          <div id="credits-list"></div>
+
+        </div>
+
+        <!-- QUEUE -->
+        <div class="next-in-queue">
+
+          <!-- HEADER -->
+          <div class="queue-header">
+            <h3>Next in queue</h3>
+            <a href="#">Open queue</a>
+          </div>
+
+          <!-- CURRENT NEXT SONG -->
+          <div class="songinfoqueue">
+            <div class="queue-img">
+              <img src="" id="queue-img">
+
+              <!-- overlay icons -->
+              <div class="queue-overlay">
+                <i class="fa-solid fa-play"></i>
+                <i class="fa-solid fa-pause"></i>
+              </div>
+            </div>
+
+            <div class="infoqueue">
+              <p id="queue-title">Song Name</p>
+              <span id="queue-artist">Artist</span>
+            </div>
+          </div>
+
+          <!-- LIST -->
+          <div id="queue-list"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+  <div class="musicplayer" style="position: fixed; bottom: 0; left: 0; width: 100%; height: 5rem; z-index: 1000;">
+    <div class="album"> <img src="assests/saiyara.jpg" class="album-music" id="player-img">
+      <div class="album-info">
+        <p class="song" id="player-title"> Saiyara</p>
+        <p class="singer" id="player-artist"> Tanishque Bagchi,Faheem Abdulla,Arslan Nizami</p>
+      </div> <i class="fa-solid fa-circle-plus"></i>
+    </div>
+    <div class="player">
+      <div class="player-control"> <img src="assests/player_icon1.png" class="player-control-icon" id="shuffle"> <img
+          src="assests/player_icon2.png" class="player-control-icon" id="prev"><i
+          class="fa-solid fa-circle-play player-control-icon" id="main-play"></i> <img src="assests/player_icon4.png"
+          class="player-control-icon" id="next"> <img src="assests/player_icon5.png" class="player-control-icon"
+          id="repeat"> </div>
+      <div class="player-bar"> <span class="cur-time" id="current-time">00:00</span> <input type="range" min="0"
+          max="100" class="progress-bar" id="progress-bar" step="1"> <span class="total-time"
+          id="total-time">03:33</span> </div>
+    </div>
+    <div class="control"> <!-- LEFT -->
+      <div class="lyrics"> <img src="assests/mike.png"> <img src="assests/list.png"> <i
+          class="fa-solid fa-computer"></i> <i class="fa-solid fa-volume-high"></i> </div>
+      <!-- MIDDLE (volume bar) -->
+      <div class="plbar"> <input type="range" min="0" max="100" class="progress-bar-last"> </div> <!-- RIGHT -->
+      <div class="win"> <img src="assests/player.png"> <i class="fa-solid fa-expand"></i> </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePlay(btn) {
+      let icon = btn.querySelector("i");
+
+      if (icon.classList.contains("fa-circle-play")) {
+        icon.classList.remove("fa-circle-play");
+        icon.classList.add("fa-circle-pause");
+      } else {
+        icon.classList.remove("fa-circle-pause");
+        icon.classList.add("fa-circle-play");
+      }
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+
+</html>
